@@ -11,8 +11,13 @@ This describes the resources that make up the GoalAPI.com API-v1.
 1.  [HTTP Redirects](#http-redirects) 
 
 
-## Current version 
+## Current version
+By default, all requests receive the **v1** version of the API. We encourage you to explicitly request this version the path of your requests specifying /v1 endpoint after hostname.
+ 
 ## Media types
+Currently **v1** supports only one media type which is _application/json_ and all responses will have 
+`Content-Type: application/json` header.
+
 ## Schema
 ## Root endpoint
 ## Error responses
