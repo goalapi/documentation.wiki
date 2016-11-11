@@ -58,6 +58,21 @@ X-API-Version: 1
 }
 ```
 
+### _links attribute for each item
+We tried to implement some Hypermedia linking in our API. In accordance with [HAL approach](http://blog.stateless.co/post/13296666138/json-linking-with-hal), each entity in GoalAPI responses contains **_links** attribute which contains link to entity itself and also may contain links to related objects. 
+
+```json
+        "tournament": {
+            "id": "hrv_2h",
+            "name": "2 Hnl",
+            "_links": {
+                "self": {
+                    "href": "/tournaments/hrv_2h"
+                }
+            }
+        }
+```
+
 ### Trailing slashes in URI path
 Trailing slash must present in path if client requests the list of items i.e. the server will return the array. If client needs details of one item, he must send request without trailing slash in URI path. 
 ```
