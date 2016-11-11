@@ -57,6 +57,17 @@ X-API-Version: 1
     }
 }
 ```
+
+### Trailing slashes in URI path
+Trailing slash must present in path if client requests the list of items i.e. the server will return the array. If client needs details of one item, he must send request without trailing slash in URI path. 
+```
+/v1/tournaments/ucl/seasons/ #returns [array of items]
+v1/players/bjarnason-aron #returns {one item}
+```
+
+If client requests particular item, trailing slash will cause `400 Bad Request - Wrong path` error response. 
+
+
 ### List of items and detailed data about one item
 When clients fetch a **list of resources**, the response includes a subset of the attributes for that resource. This is the "summary" representation of the resource. Some data is computationally expensive for the API to provide, also it takes to much traffic bandwidth which may be critical for mobile apps. Due to these reasons, **list of resources** representation provides only basic attributes for each item. 
 To get detailed info about particular item clients must request **separate item** by ID. 
@@ -122,7 +133,8 @@ X-API-Version: 1
 
 ``` 
 
-Detailed info about particular team in this tournament includes info about players:
+
+**Example.** Detailed info about particular team in this tournament includes info about players:
 
 ```bash
 curl -i  'http://api.goalapi.com/v1/tournaments/ucl/seasons/20152016/stages/playoffs/teams/atlmad_esp' -H "X-AUTH-APIKEY: xxx-xxxx-xxx"
