@@ -18,7 +18,7 @@ There is one way for authentication through GoalAPI-v1: clients must send API ke
 The service will send `403 Forbidden` answer, for all requests without valid API key. 
 
 ```bash
-curl -i  'http://api.goalapi.com/v1/tournaments/rus_pl'
+$ curl -i  'http://api.goalapi.com/v1/tournaments/rus_pl'
 
 HTTP/1.1 403 Forbidden - Request must contain X-AUTH-APIKEY header  
 Content-Type: application/json
@@ -27,7 +27,7 @@ Content-Type: application/json
 In order to work with our service the client must have API key value, regularly we give API keys after registration. Please [contact support](mailto:support@goalapi.com) for more details on registration on our service.
 
 ```bash
-curl -i  'http://api.goalapi.com/v1/' -H "X-AUTH-APIKEY: apikey-value"
+$ curl -i  'http://api.goalapi.com/v1/' -H "X-AUTH-APIKEY: apikey-value"
 
 HTTP/1.1 200 OK
 Content-Type: application/json
@@ -37,7 +37,7 @@ Content-Type: application/json
 All API access is over HTTP, and accessed from the `http://api.goalapi.com`. Currently **v1** supports only one media type which is _application/json_ and all responses will have `Content-Type: application/json` header. All data is sent and received as JSON.  
 
 ```bash
-curl -i  'http://api.goalapi.com/v1/' -H "X-AUTH-APIKEY: xxx-xxxx-xxx"
+$ curl -i  'http://api.goalapi.com/v1/' -H "X-AUTH-APIKEY: xxx-xxxx-xxx"
 
 HTTP/1.1 200 OK
 Content-Type: application/json
@@ -75,7 +75,7 @@ To get detailed info about particular item clients must request **separate item*
 **Example.** List of teams taking part in Champions League playoff:
 
 ```bash
-curl -i  'http://api.goalapi.com/v1/tournaments/ucl/seasons/20152016/stages/playoffs/teams/' -H "X-AUTH-APIKEY: xxx-xxxx-xxx"
+$ curl -i  'http://api.goalapi.com/v1/tournaments/ucl/seasons/20152016/stages/playoffs/teams/' -H "X-AUTH-APIKEY: xxx-xxxx-xxx"
 HTTP/1.1 200 OK
 Content-Type: application/json
 X-API-Version: 1
@@ -137,7 +137,7 @@ X-API-Version: 1
 **Example.** Detailed info about particular team in this tournament includes info about players:
 
 ```bash
-curl -i  'http://api.goalapi.com/v1/tournaments/ucl/seasons/20152016/stages/playoffs/teams/atlmad_esp' -H "X-AUTH-APIKEY: xxx-xxxx-xxx"
+$ curl -i  'http://api.goalapi.com/v1/tournaments/ucl/seasons/20152016/stages/playoffs/teams/atlmad_esp' -H "X-AUTH-APIKEY: xxx-xxxx-xxx"
 HTTP/1.1 200 OK
 Content-Type: application/json
 X-API-Version: 1
@@ -219,7 +219,7 @@ X-API-Version: 1
 Client can issue a GET request to the root endpoint to get information about subscription bound to passed API key. This information information includes such details as subscription status, expiration time and available tournaments: 
 
 ```bash
-curl -i  'http://api.goalapi.com/v1/' -H "X-AUTH-APIKEY: xxx-xxxx-xxx"
+$ curl -i  'http://api.goalapi.com/v1/' -H "X-AUTH-APIKEY: xxx-xxxx-xxx"
 
 HTTP/1.1 200 OK
 Content-Type: application/json
