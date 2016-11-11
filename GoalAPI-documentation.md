@@ -216,6 +216,41 @@ X-API-Version: 1
 ```
 
 ## Root endpoint
+Client can issue a GET request to the root endpoint to get information about subscription bound to passed API key. This information information includes such details as subscription status, expiration time and available tournaments: 
+
+```bash
+curl -i  'http://api.goalapi.com/v1/' -H "X-AUTH-APIKEY: xxx-xxxx-xxx"
+
+HTTP/1.1 200 OK
+Content-Type: application/json
+X-API-Version: 1
+
+{
+    "_links": {
+        "tournaments": {
+            "href": "/tournaments/"
+        }
+    },
+    "status": "ok",
+    "apikey_md5": "e4da3baaaaaaaaaaaaaaaa0674a318d5",
+    "expirationTime": {
+        "date_time": "2017-08-01T22:49:08+00:00",
+        "timestamp": 1501627748
+    },
+    "allowedTournaments": [
+        {
+            "id": "arg_ca",
+            "name": "Copa Argentina",
+            "_links": {
+                "self": {
+                    "href": "/tournaments/arg_ca"
+                }
+            }
+        }
+    ]
+}
+```
+
 ## Error responses
 ## Pagination
 ## HTTP Redirects
