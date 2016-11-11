@@ -37,7 +37,7 @@ Content-Type: application/json
 All API access is over HTTP, and accessed from the `http://api.github.com`. Currently **v1** supports only one media type which is _application/json_ and all responses will have `Content-Type: application/json` header. All data is sent and received as JSON.  
 
 ```bash
-curl -i  'http://api.goalapi.com/v1/' -H "X-AUTH-APIKEY: apikey-value"
+curl -i  'http://api.goalapi.com/v1/' -H "X-AUTH-APIKEY: xxx-xxxx-xxx"
 
 HTTP/1.1 200 OK
 Content-Type: application/json
@@ -57,7 +57,151 @@ X-API-Version: 1
     }
 }
 ```
+### List of items and detailed data about one item
+When clients fetch a **list of resources**, the response includes a subset of the attributes for that resource. This is the "summary" representation of the resource. Some data is computationally expensive for the API to provide, also it takes to much traffic bandwidth which may be critical for mobile apps. Due to these reasons, **list of resources** representation provides only basic attributes for each item. 
+To get detailed info about particular item clients must request **separate item** by ID. 
 
+**Example.** List of teams taking part in Champions League playoff:
+
+```bash
+curl -i  'http://api.goalapi.com/v1/tournaments/ucl/seasons/20152016/stages/playoffs/teams/' -H "X-AUTH-APIKEY: xxx-xxxx-xxx"
+HTTP/1.1 200 OK
+Content-Type: application/json
+X-API-Version: 1
+
+[
+    {
+        "id": "reamad_esp",
+        "name": "Real Madrid",
+        "_links": {
+            "team": {
+                "href": "/teams/reamad_esp"
+            },
+            "self": {
+                "href": "/tournaments/ucl/seasons/20152016/stages/playoffs/teams/reamad_esp"
+            }
+        }
+    },
+    {
+        "id": "atlmad_esp",
+        "name": "Atl. Madrid",
+        "_links": {
+            "team": {
+                "href": "/teams/atlmad_esp"
+            },
+            "self": {
+                "href": "/tournaments/ucl/seasons/20152016/stages/playoffs/teams/atlmad_esp"
+            }
+        }
+    },
+    {
+        "id": "mancit_eng",
+        "name": "Manchester City",
+        "_links": {
+            "team": {
+                "href": "/teams/mancit_eng"
+            },
+            "self": {
+                "href": "/tournaments/ucl/seasons/20152016/stages/playoffs/teams/mancit_eng"
+            }
+        }
+    },
+    {
+        "id": "baymun_deu",
+        "name": "Bayern Munich",
+        "_links": {
+            "team": {
+                "href": "/teams/baymun_deu"
+            },
+            "self": {
+                "href": "/tournaments/ucl/seasons/20152016/stages/playoffs/teams/baymun_deu"
+            }
+        }
+    }
+]
+
+``` 
+
+Detailed info about particular team in this tournament includes info about players:
+
+```bash
+curl -i  'http://api.goalapi.com/v1/tournaments/ucl/seasons/20152016/stages/playoffs/teams/atlmad_esp' -H "X-AUTH-APIKEY: xxx-xxxx-xxx"
+HTTP/1.1 200 OK
+Content-Type: application/json
+X-API-Version: 1
+
+{
+    "id": "atlmad_esp",
+    "name": "Atl. Madrid",
+    "_links": {
+        "team": {
+            "href": "/teams/atlmad_esp"
+        },
+        "self": {
+            "href": "/tournaments/ucl/seasons/20152016/stages/playoffs/teams/atlmad_esp"
+        }
+    },
+    "tournament": {
+        "id": "ucl",
+        "name": "Champions League",
+        "_links": {
+            "self": {
+                "href": "/tournaments/ucl"
+            }
+        },
+        "coverage": {
+            "id": "eu",
+            "name": "Europe",
+            "_links": {
+                "self": {
+                    "href": "/territories/eu"
+                }
+            }
+        }
+    },
+    "season": {
+        "name": "Champions League 2015/2016",
+        "_links": {
+            "self": {
+                "href": "/tournaments/ucl/seasons/20152016"
+            }
+        }
+    },
+    "players": [
+        {
+            "id": "fernandez-augusto",
+            "name": "Fernandez Augusto",
+            "_links": {
+                "self": {
+                    "href": "/players/fernandez-augusto"
+                }
+            },
+            "number": 12
+        },
+        {
+            "id": "luis-filipe",
+            "name": "Luis Filipe",
+            "_links": {
+                "self": {
+                    "href": "/players/luis-filipe"
+                }
+            },
+            "number": 3
+        },
+        {
+            "id": "gabi",
+            "name": "Gabi",
+            "_links": {
+                "self": {
+                    "href": "/players/gabi"
+                }
+            },
+            "number": 14,
+            "captain": true
+        }
+    ]
+}
+```
 
 ## Root endpoint
 ## Error responses
