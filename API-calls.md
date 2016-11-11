@@ -1,7 +1,7 @@
 API-calls is another name for requests which clients made to our API via HTTP
 
 ## List of API-calls
-* [/tournaments/](tournaments/)
+* [/tournaments/](API-calls/tournaments/)
 * /tournaments/:tournamentId 
 * /tournaments/:tournamentId/seasons/ (example)
 * /tournaments/:tournamentId/seasons/:seasonId (example)
