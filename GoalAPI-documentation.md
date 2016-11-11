@@ -34,7 +34,7 @@ Content-Type: application/json
 ```
 
 ## Schema
-All API access is over HTTP, and accessed from the `http://api.github.com`. Currently **v1** supports only one media type which is _application/json_ and all responses will have `Content-Type: application/json` header. All data is sent and received as JSON.  
+All API access is over HTTP, and accessed from the `http://api.goalapi.com`. Currently **v1** supports only one media type which is _application/json_ and all responses will have `Content-Type: application/json` header. All data is sent and received as JSON.  
 
 ```bash
 curl -i  'http://api.goalapi.com/v1/' -H "X-AUTH-APIKEY: xxx-xxxx-xxx"
