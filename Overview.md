@@ -1,4 +1,3 @@
-# Overview
 This describes the resources that make up the GoalAPI.com API-v1.
 
 1.  [Current version](#current-version)
