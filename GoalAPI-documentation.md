@@ -11,7 +11,7 @@ This describes the resources that make up the GoalAPI.com API-v1.
 
 
 ## Current version
-By default, all requests receive the **v1** version of the API. We encourage you to explicitly request this version the path of your requests specifying /v1 endpoint after hostname.
+By default, all requests receive the **v1** version of the API. We encourage you to explicitly request this version specifying /v1 endpoint after hostname.
 
 ## Authentication using API key
 There is one way for authentication through GoalAPI-v1: clients must send API key inside `X-AUTH-APIKEY` header. 
