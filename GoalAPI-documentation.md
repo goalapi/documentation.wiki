@@ -5,9 +5,9 @@ This describes the resources that make up the GoalAPI.com API-v1.
 1.  [Schema](#schema)
 1.  [Authentication](#authentication) 
 1.  [Root endpoint](#root-endpoint) 
+1.  [HTTP Redirects](#http-redirects) 
 1.  [Error responses](#error-responses)
 1.  [Pagination](#pagination)
-1.  [HTTP Redirects](#http-redirects) 
 
 
 ## Current version
@@ -266,6 +266,24 @@ X-API-Version: 1
 }
 ```
 
-## Error responses
-## Pagination
 ## HTTP Redirects
+In most of cases redirects are not necessary in GoalAPI v1. But it uses HTTP redirection where appropriate. Receiving an HTTP redirection is not an error and clients should follow that redirect. Redirect responses will have a `Location` header field which contains the URI of the resource to which the client should repeat the requests.
+
+## Error responses
+In case of some unexpected input from clients or possible server failures GoalAPI v1 produces error HTTP-responses. Code of each error response correctly corresponds to reason of failure: 
+* **400 Bad Request** means that request URI's path completely wrong or request missed some important data
+* **403 Forbidden** means that client not authorized to access certain resource, also it means that client not authenticated at all
+* **404 Not Found** means that client tries to access some entity which can not be found by passed ID 
+* **500 Server Error** means some problems on server side not related with client request
+
+All error responses have empty body, just header with error explanation
+
+```bash 
+curl -i  'http://api.goalapi.com/v1/'
+
+HTTP/1.1 403 Forbidden - Request must contain X-AUTH-APIKEY header
+Content-Type: application/json
+```
+ 
+
+## Pagination
