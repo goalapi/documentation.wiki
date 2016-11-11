@@ -301,7 +301,7 @@ Link: </v1/tournaments/eng_pl/seasons/20162017/matches/>; rel="prev",  </v1/tour
 
 ###Link header
 The pagination info is included in the Link header. 
-`**Link:** </v1/tournaments/eng_pl/seasons/20162017/matches/>; rel="prev",  </v1/tournaments/eng_pl/seasons/20162017/matches/3/>; rel="next"`
+`Link: </v1/tournaments/eng_pl/seasons/20162017/matches/>; rel="prev",  </v1/tournaments/eng_pl/seasons/20162017/matches/3/>; rel="next"`
 In some cases pagination is based on page number, but in case of **/v1/updates** pagination is implemented using `lastUpdateTime` parameter, so it is important to follow  Link header values instead of constructing your own URLs
 
 
