@@ -11,7 +11,8 @@ Lists all matches from Season or Stage specified in path
 Status: 200 OK
 Link: <https://api.github.com/resource?page=2>; rel="next",
       <https://api.github.com/resource?page=5>; rel="last"
-***
+```
+```json
 [
   {
     "id": 1,
