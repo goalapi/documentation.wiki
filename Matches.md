@@ -5,7 +5,7 @@ GET /tournaments/:tournamentId/seasons/:seasonId/matches/:page/
 GET /tournaments/:tournamentId/seasons/:seasonId/stages/:stageId/matches/:page/
 ```
 
-Lists all matches from Season or Stage specified in path
+Lists all matches from Season or Stage specified in path. These API-calls returns array of items, each item represents summary of Match. Summaries DO NOT include info about Teams Lineups and Match Events (like goals, cards, etc...).
 
 ### Example
 ```
