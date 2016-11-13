@@ -1,5 +1,5 @@
 # Overview
-![My Unicorn](http://online.swagger.io/validator/?url=https://raw.githubusercontent.com/goalapi/specification/master/v1/schema/swagger.json)
+![My Unicorn](https://online.swagger.io/validator/?url=https://raw.githubusercontent.com/goalapi/specification/master/v1/schema/swagger.json)
 This describes the resources that make up the GoalAPI.com API-v1.
 
 1.  [Current version](#current-version)
